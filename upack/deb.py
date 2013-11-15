@@ -145,7 +145,9 @@ override_dh_auto_configure:
 override_dh_auto_install:
 	dh_auto_install --destdir=debian/tmp
 
-.PHONY: override_dh_auto_configure override_dh_auto_install
+override_dh_auto_test:
+
+.PHONY: override_dh_auto_configure override_dh_auto_install override_dh_auto_test
 '''))
         os.chmod(DIR('rules'), 0755)
         # files
