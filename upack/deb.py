@@ -186,6 +186,6 @@ override_dh_auto_test:
         d['bindir'] = r('usr/bin')
         d['includedir'] = r('usr/include')
         d['libdir'] = r('usr/lib')
-        d['libexecdir'] = 'usr/lib/{name}'
+        d['libexecdir'] = 'usr/lib/{source}'
         d['mandir'] = r('usr/share/man')
         return d
