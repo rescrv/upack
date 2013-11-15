@@ -3,7 +3,7 @@
 from distutils.core import setup
 
 setup(name='upack',
-      version='0.0.4',
+      version='0.0.5',
       description='universal packager',
       author='Robert Escriva',
       author_email='robert@rescrv.net',

@@ -83,7 +83,7 @@ Conflicts:      {conflicts}
         pkg += ctx.format(
 '''
 %prep
-%setup -q
+%setup -q -n {source}-%{{version}}
 
 %build
 %configure {configure}
