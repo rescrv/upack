@@ -47,6 +47,7 @@ import upack.write
 
 
 def main(argv):
+    ctx = upack.context.Context()
     try:
         parser = argparse.ArgumentParser()
         parser.add_argument('-t', '--tag',
@@ -64,7 +65,6 @@ def main(argv):
         if writer is None:
             raise RuntimeError('don\'t know how to make "%s"' % args.format)
         pack = upack.parse.parse_manifest(args.packfile, tags=args.tags)
-        ctx = upack.context.Context()
         subst = {}
         subst['user_name'] = 'Robert Escriva'
         subst['user_email'] = 'robert@hyperdex.org'
