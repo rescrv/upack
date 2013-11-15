@@ -173,7 +173,6 @@ override_dh_auto_test:
 	cp {source}-{version}.tar.gz {source}-{version}/{source}_{version}.orig.tar.gz
 	cd {source}-{version} && tar xzvf {source}_{version}.orig.tar.gz
 	cd {source}-{version}/{source}-{version} && tar xzvf ../../{source}_{version}-{release}{dist}.debian.tar.gz
-	cd {source}-{version}/{source}-{version} && sudo pdebuild
 '''))
         ctx.pop()
         ctx.pop()
