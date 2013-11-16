@@ -213,9 +213,9 @@ def p_files(t):
         t[0] = [t[2]] + t[3]
     elif len(t) == 5:
         if t[2] in t.parser.tags:
-            t[0] = [t[2]] + t[3]
+            t[0] = [t[3]] + t[4]
         else:
-            t[0] = t[3]
+            t[0] = t[4]
     else:
         assert False
 
