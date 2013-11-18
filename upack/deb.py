@@ -95,7 +95,7 @@ Description: {summary}
 Package: {name}
 Section: {section}
 Architecture: any
-Depends: {requires}
+Depends: ${{shlibs:Depends}}, {requires}
 Description: {summary}
   XXX description
 '''))
