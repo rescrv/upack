@@ -76,7 +76,7 @@ class DebWriter(upack.write.Writer):
 '''Source: {source}
 Priority: extra
 Maintainer: {user_name} <{user_email}>
-Build-Depends: debhelper (>= 8.0.0), {build-requires}
+Build-Depends: debhelper (>= 8.0.0), pkg-config, autotools-dev, {build-requires}
 Standards-Version: 3.9.3
 Section: {section}
 Homepage: {homepage}
