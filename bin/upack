@@ -58,6 +58,8 @@ def main(argv):
                             default=[],
                             dest='properties',
                             action='append')
+        parser.add_argument('--version-only',
+                            action='store_true')
         parser.add_argument('format')
         parser.add_argument('packfile')
         args = parser.parse_args(argv)
@@ -73,6 +75,10 @@ def main(argv):
             k, v = p.split('=', 1)
             subst[k] = v
         ctx.push(subst)
+        if args.version_only:
+            ctx.push(pack)
+            print(ctx.format('{name}_{version}-{release}'))
+            return
         writer().write(ctx, pack)
     except Exception as e:
         print(e.message, file=sys.stderr)
