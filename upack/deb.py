@@ -187,6 +187,7 @@ override_dh_auto_test:
         d['includedir'] = r('usr/include')
         d['libdir'] = r('usr/lib')
         d['libexecdir'] = 'usr/lib/{source}'
+        d['javadir'] = 'usr/share/java'
         d['mandir'] = r('usr/share/man')
         d['pythondir'] = r('usr/lib/python2.*/dist-packages')
         return d
