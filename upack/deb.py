@@ -84,7 +84,7 @@ Homepage: {homepage}
 Package: {name}
 Section: {section}
 Architecture: any
-Depends: ${{shlibs:Depends}}, ${{misc:Depends}}, {requires}
+Depends: ${{shlibs:Depends}}, ${{misc:Depends}} {requires}
 Description: {summary}
   XXX description
 '''))
@@ -95,7 +95,7 @@ Description: {summary}
 Package: {name}
 Section: {section}
 Architecture: any
-Depends: ${{shlibs:Depends}}, {requires}
+Depends: ${{shlibs:Depends}} {requires}
 Description: {summary}
   XXX description
 '''))
