@@ -77,7 +77,10 @@ def main(argv):
         ctx.push(subst)
         if args.version_only:
             ctx.push(pack)
-            print(ctx.format('{name}_{version}-{release}'))
+            if ctx.get_from_ctx('epoch'):
+                print(ctx.format('{name}_{epoch}:{version}-{release}'))
+            else:
+                print(ctx.format('{name}_{version}-{release}'))
             return
         writer().write(ctx, pack)
     except Exception as e:

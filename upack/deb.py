@@ -59,14 +59,18 @@ class DebWriter(upack.write.Writer):
         ctx.cleanup(basedir)
         os.mkdir(os.path.join(basedir, 'debian'))
         DIR = lambda x: os.path.join(os.path.join(basedir, 'debian'), x)
+        if ctx.get_from_ctx('epoch'):
+            full_version = ctx.format('{epoch}:{version}-{release}{dist}')
+        else:
+            full_version = ctx.format('{version}-{release}{dist}')
         # debian/changelog
         with open(DIR('changelog'), 'w') as fout:
-            fout.write(ctx.format('''{source} ({version}-{release}{dist}) unstable; urgency=low
+            fout.write(ctx.format('''{source} (%s) unstable; urgency=low
 
   * Automatically generated using upack
 
  -- {user_name} <{user_email}>  {date}
-'''))
+''' % full_version))
         # debian/compat
         with open(DIR('compat'), 'w') as fout:
             fout.write('8\n')
@@ -160,7 +164,7 @@ override_dh_auto_test:
                 for f in subpackage.files:
                     fout.write(ctx.format(f) + '\n')
             ctx.pop()
-        output = ctx.format('{source}_{version}-{release}{dist}.debian.tar.gz')
+        output = ctx.format('{source}_' + full_version + '.debian.tar.gz')
         output = tarfile.open(output, 'w:gz')
         for x in sorted(glob.glob(basedir + '/debian/*')):
             output.add(x, x[len(basedir) + 1:])
@@ -172,8 +176,8 @@ override_dh_auto_test:
 	mkdir {source}-{version}
 	cp {source}-{version}.tar.gz {source}-{version}/{source}_{version}.orig.tar.gz
 	cd {source}-{version} && tar xzvf {source}_{version}.orig.tar.gz
-	cd {source}-{version}/{source}-{version} && tar xzvf ../../{source}_{version}-{release}{dist}.debian.tar.gz
-'''))
+	cd {source}-{version}/{source}-{version} && tar xzvf ../../{source}_%s.debian.tar.gz --force-local
+''' % full_version))
         ctx.pop()
         ctx.pop()
 
