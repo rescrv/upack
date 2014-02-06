@@ -49,6 +49,13 @@ def normalize_deps(deps):
     return [d.strip(', ') for d in deps.split(' ') if d.strip(', ')]
 
 
+def normalize_description(desc):
+    desc = desc.split('\n')
+    desc = ['  ' + d for d in desc]
+    desc = '\n'.join(desc)
+    return desc.rstrip(' \n')
+
+
 class DebWriter(upack.write.Writer):
 
     NAME = 'deb'
@@ -87,6 +94,8 @@ class DebWriter(upack.write.Writer):
             reqs = normalize_deps(reqs)
             ctx.push({'build-requires': ', '.join(build_reqs),
                       'requires': ', '.join(reqs)})
+            ctx.push({'description':
+                      normalize_description(ctx.format('{description}'))})
             fout.write(ctx.format(
 '''Source: {source}
 Priority: extra
@@ -101,13 +110,15 @@ Section: {section}
 Architecture: any
 Depends: ${{shlibs:Depends}}, ${{misc:Depends}}, {requires}
 Description: {summary}
-  XXX description
+{description}
 '''))
             for subpackage in package.subpackages:
                 ctx.push(subpackage)
                 reqs = ctx.format('{requires}')
                 reqs = normalize_deps(reqs)
                 ctx.push({'requires': ', '.join(reqs)})
+                ctx.push({'description':
+                          normalize_description(ctx.format('{description}'))})
                 fout.write(ctx.format(
 '''
 Package: {name}
@@ -115,11 +126,13 @@ Section: {section}
 Architecture: any
 Depends: ${{shlibs:Depends}}, {requires}
 Description: {summary}
-  XXX description
+{description}
 '''))
-                ctx.pop()
-                ctx.pop()
-            ctx.pop()
+                ctx.pop() # desc
+                ctx.pop() # deps
+                ctx.pop() # subpackage
+            ctx.pop() # desc
+            ctx.pop() # deps
         # debian/copyright
         with open(DIR('copyright'), 'w') as fout:
             fout.write(ctx.format(

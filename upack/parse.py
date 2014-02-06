@@ -87,7 +87,7 @@ def t_ATOM(t):
 
 def t_QUOTEDSTRING(t):
     r'\"([^\\\n]|(\\.))*?\"'
-    t.value = t.value[1:-1]
+    t.value = t.value[1:-1].replace('\\"', '"')
     return t
 
 def t_TRIQUOTEDSTRING(t):
