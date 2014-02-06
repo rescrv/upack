@@ -45,6 +45,10 @@ import upack.write
 __all__ = ('DebWriter',)
 
 
+def normalize_deps(deps):
+    return [d.strip(', ') for d in deps.split(' ') if d.strip(', ')]
+
+
 class DebWriter(upack.write.Writer):
 
     NAME = 'deb'
@@ -76,11 +80,18 @@ class DebWriter(upack.write.Writer):
             fout.write('8\n')
         # debian/control
         with open(DIR('control'), 'w') as fout:
+            build_reqs = ctx.format('{build-requires}')
+            reqs = ctx.format('{requires}')
+            build_reqs = ['debhelper (>= 8.0.0)', 'pkg-config',
+                          'autotools-dev'] + normalize_deps(build_reqs)
+            reqs = normalize_deps(reqs)
+            ctx.push({'build-requires': ', '.join(build_reqs),
+                      'requires': ', '.join(reqs)})
             fout.write(ctx.format(
 '''Source: {source}
 Priority: extra
 Maintainer: {user_name} <{user_email}>
-Build-Depends: debhelper (>= 8.0.0), pkg-config, autotools-dev, {build-requires}
+Build-Depends: {build-requires}
 Standards-Version: 3.9.3
 Section: {section}
 Homepage: {homepage}
@@ -94,6 +105,9 @@ Description: {summary}
 '''))
             for subpackage in package.subpackages:
                 ctx.push(subpackage)
+                reqs = ctx.format('{requires}')
+                reqs = normalize_deps(reqs)
+                ctx.push({'requires': ', '.join(reqs)})
                 fout.write(ctx.format(
 '''
 Package: {name}
@@ -104,6 +118,8 @@ Description: {summary}
   XXX description
 '''))
                 ctx.pop()
+                ctx.pop()
+            ctx.pop()
         # debian/copyright
         with open(DIR('copyright'), 'w') as fout:
             fout.write(ctx.format(
