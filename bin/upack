@@ -83,8 +83,10 @@ def main(argv):
                 print(ctx.format('{name}_{version}-{release}'))
             return
         writer().write(ctx, pack)
+        return 0
     except Exception as e:
         print(e.message, file=sys.stderr)
+        return 1
     finally:
         ctx.clean()
 
