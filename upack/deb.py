@@ -46,7 +46,7 @@ __all__ = ('DebWriter',)
 
 
 def normalize_deps(deps):
-    return [d.strip(', ') for d in deps.split(' ') if d.strip(', ')]
+    return [d.strip(' ') for d in deps.split(',') if d.strip(' ')]
 
 
 def normalize_description(desc):
@@ -92,10 +92,11 @@ class DebWriter(upack.write.Writer):
             build_reqs = ['debhelper (>= 8.0.0)', 'pkg-config',
                           'autotools-dev'] + normalize_deps(build_reqs)
             reqs = normalize_deps(reqs)
-            ctx.push({'build-requires': ', '.join(build_reqs),
-                      'requires': ', '.join(reqs)})
+            r = upack.context.Raw
+            ctx.push({'build-requires': r(', '.join(build_reqs)),
+                      'requires': r(', '.join(reqs))})
             ctx.push({'description':
-                      normalize_description(ctx.format('{description}'))})
+                      r(normalize_description(ctx.format('{description}')))})
             fout.write(ctx.format(
 '''Source: {source}
 Priority: extra
@@ -116,9 +117,9 @@ Description: {summary}
                 ctx.push(subpackage)
                 reqs = ctx.format('{requires}')
                 reqs = normalize_deps(reqs)
-                ctx.push({'requires': ', '.join(reqs)})
+                ctx.push({'requires': r(', '.join(reqs))})
                 ctx.push({'description':
-                          normalize_description(ctx.format('{description}'))})
+                          r(normalize_description(ctx.format('{description}')))})
                 fout.write(ctx.format(
 '''
 Package: {name}
