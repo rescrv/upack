@@ -218,7 +218,9 @@ def p_package_options(t):
 
 def p_files(t):
     '''files : empty
+             | PLUS QUOTEDSTRING files
              | PLUS NOSPACESTRING files
+             | PLUS ATOM QUOTEDSTRING files
              | PLUS ATOM NOSPACESTRING files'''
     if len(t) == 2:
         t[0] = []
