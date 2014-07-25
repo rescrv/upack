@@ -89,12 +89,15 @@ class DebWriter(upack.write.Writer):
         with open(DIR('control'), 'w') as fout:
             build_reqs = ctx.format('{build-requires}')
             reqs = ctx.format('{requires}')
+            conflicts = ctx.format('{conflicts}')
             build_reqs = ['debhelper (>= 8.0.0)', 'pkg-config',
                           'autotools-dev'] + normalize_deps(build_reqs)
             reqs = normalize_deps(reqs)
+            conflicts = normalize_deps(conflicts)
             r = upack.context.Raw
             ctx.push({'build-requires': r(', '.join(build_reqs)),
-                      'requires': r(', '.join(reqs))})
+                      'requires': r(', '.join(reqs)),
+                      'conflicts': r(', '.join(conflicts))})
             ctx.push({'description':
                       r(normalize_description(ctx.format('{description}')))})
             fout.write(ctx.format(
@@ -117,7 +120,10 @@ Description: {summary}
                 ctx.push(subpackage)
                 reqs = ctx.format('{requires}')
                 reqs = normalize_deps(reqs)
-                ctx.push({'requires': r(', '.join(reqs))})
+                conflicts = ctx.format('{conflicts}')
+                conflicts = normalize_deps(conflicts)
+                ctx.push({'requires': r(', '.join(reqs)),
+                          'conflicts': r(', '.join(conflicts))})
                 ctx.push({'description':
                           r(normalize_description(ctx.format('{description}')))})
                 fout.write(ctx.format(
@@ -224,4 +230,5 @@ override_dh_auto_test:
         d['javadir'] = 'usr/share/java'
         d['mandir'] = r('usr/share/man')
         d['pythondir'] = r('usr/lib/python2.*/dist-packages')
+        d['conflicts'] = r('')
         return d

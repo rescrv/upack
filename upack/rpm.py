@@ -61,7 +61,8 @@ class RPMWriter(upack.write.Writer):
             epoch_line = ''
         r = upack.context.Raw
         ctx.push({'build-requires': r(normalize_deps(ctx.format('{build-requires}'))),
-                  'requires': r(normalize_deps(ctx.format('{requires}')))})
+                  'requires': r(normalize_deps(ctx.format('{requires}'))),
+                  'conflicts': r(normalize_deps(ctx.format('{conflicts}')))})
         pkg = ctx.format(
 '''Name:           {name}
 Version:        {version}
@@ -82,7 +83,8 @@ Conflicts:      {conflicts}
 ''')
         for subpackage in package.subpackages:
             ctx.push(subpackage)
-            ctx.push({'requires': r(normalize_deps(ctx.format('{requires}')))})
+            ctx.push({'requires': r(normalize_deps(ctx.format('{requires}'))),
+                      'conflicts': r(normalize_deps(ctx.format('{conflicts}')))})
             pkg += ctx.format(
 '''
 %package        -n {name}
@@ -171,4 +173,5 @@ make install DESTDIR=$RPM_BUILD_ROOT
         d['libexecdir'] = r('%{_libexecdir}')
         d['mandir'] = r('%{_mandir}')
         d['pythondir'] = r('%{python_sitearch}')
+        d['conflicts'] = ''
         return d
