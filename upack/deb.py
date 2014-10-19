@@ -187,10 +187,7 @@ override_dh_auto_install:
 
 override_dh_auto_test:
 
-override_dh_strip:
-	dh_strip --dbg-package={source}-dbg
-
-.PHONY: override_dh_auto_configure override_dh_auto_install override_dh_auto_test override_dh_strip
+.PHONY: override_dh_auto_configure override_dh_auto_install override_dh_auto_test
 '''))
         os.chmod(DIR('rules'), 0755)
         # files
