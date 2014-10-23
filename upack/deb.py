@@ -113,6 +113,7 @@ Package: {name}
 Section: {section}
 Architecture: any
 Depends: ${{shlibs:Depends}}, ${{misc:Depends}}, {requires}
+Conflicts: {conflicts}
 Description: {summary}
 {description}
 '''))
@@ -132,6 +133,7 @@ Package: {name}
 Section: {section}
 Architecture: any
 Depends: ${{shlibs:Depends}}, {requires}
+Conflicts: {conflicts}
 Description: {summary}
 {description}
 '''))
